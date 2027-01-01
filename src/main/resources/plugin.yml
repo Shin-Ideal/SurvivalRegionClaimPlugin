@@ -16,3 +16,6 @@ permissions:
   survivalregionclaimplugin.commands.playerregion:
     description: playerregioncommand
     default: true
+  survivalregionclaimplugin.commands.playerregion.admin:
+    description: playerregion admin command
+    default: op
