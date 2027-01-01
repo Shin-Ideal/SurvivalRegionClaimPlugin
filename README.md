@@ -29,6 +29,12 @@
 * `/playerregion admin remove <id> [world]` 指定した保護をこのプラグインの管理対象（SQLite）から削除します（WorldGuardの保護自体は削除されません）
 * `/playerregion admin list [world]` SQLiteに登録されている管理対象保護の一覧を表示します
 
+## 1.0.x から 2.0.0 へのアップデートについて
+2.0.0 より、このプラグインで保護した土地を SQLite（`regions.db`）で管理するよう仕様を変更しました。<br>
+1.0.x 以前で保護された既存の土地は初期状態では SQLite に登録されていないため、プレイヤーから `/playerregion list`・`remove`・メンバー操作などの対象として認識されません。<br>
+引き続きこのプラグインの管理対象にしたい保護については、アップデート後に管理者権限で以下のコマンドを実行して SQLite へ追加してください。<br>
+* `/playerregion admin add <id> [world]`
+
 ## Config
 * `blockprice` 1ブロック当たりのダイヤモンドの金額を指定できます、小数点以下は切り上げられます(1ブロック`0.5`ダイヤモンドで設定した場合、2ブロックまで1ダイヤモンドで保護できる)
 * `regionlimit` 保護できる土地の数の上限を指定できます
