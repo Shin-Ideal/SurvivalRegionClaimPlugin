@@ -22,6 +22,13 @@
 * `/playerregion addmember <id> <player>` 保護している土地にメンバーを追加します
 * `/playerregion removemember <id> <player>` 保護している土地のメンバーを消去します
 
+### 管理者向けコマンド
+権限: `survivalregionclaimplugin.commands.playerregion.admin`（デフォルト: OP）<br>
+※ ワールド名を省略した場合は実行プレイヤーの現在ワールドが対象になります（コンソール実行時はワールド名必須）。<br>
+* `/playerregion admin add <id> [world]` 既存のWorldGuard保護をこのプラグインの管理対象（SQLite）に追加します
+* `/playerregion admin remove <id> [world]` 指定した保護をこのプラグインの管理対象（SQLite）から削除します（WorldGuardの保護自体は削除されません）
+* `/playerregion admin list [world]` SQLiteに登録されている管理対象保護の一覧を表示します
+
 ## Config
 * `blockprice` 1ブロック当たりのダイヤモンドの金額を指定できます、小数点以下は切り上げられます(1ブロック`0.5`ダイヤモンドで設定した場合、2ブロックまで1ダイヤモンドで保護できる)
 * `regionlimit` 保護できる土地の数の上限を指定できます
@@ -30,4 +37,4 @@
 * `wandtype` 土地保護の範囲指定に使用するアイテムを指定できます
 
 ## Forkする場合
-このディレクトリにlibフォルダを作成して、その中に依存するプラグインと同じバージョンのjarファイルを入れてください<br>
+依存関係（Spigot API / WorldEdit / WorldGuard）はMavenリポジトリから自動解決されます。<br>

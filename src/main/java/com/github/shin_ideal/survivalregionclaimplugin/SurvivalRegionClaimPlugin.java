@@ -19,11 +19,13 @@
 package com.github.shin_ideal.survivalregionclaimplugin;
 
 import com.github.shin_ideal.survivalregionclaimplugin.CommandExecutors.PlayerRegionCommandExecutor;
+import com.github.shin_ideal.survivalregionclaimplugin.Database.RegionDatabase;
 import com.github.shin_ideal.survivalregionclaimplugin.Listeners.WandListener;
 import com.github.shin_ideal.survivalregionclaimplugin.TabCompleters.PlayerRegionTabCompleter;
 import org.bukkit.Material;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public final class SurvivalRegionClaimPlugin extends JavaPlugin {
@@ -35,6 +37,7 @@ public final class SurvivalRegionClaimPlugin extends JavaPlugin {
     private double removeReturnPriceMultiplier;
     private List<String> worldBlackList;
     private Material wandType;
+    private RegionDatabase regionDatabase;
 
     public static SurvivalRegionClaimPlugin getInstance() {
         return Instance;
@@ -46,6 +49,14 @@ public final class SurvivalRegionClaimPlugin extends JavaPlugin {
         getLogger().info("Enable");
         Instance = this;
         loadConfigData();
+        regionDatabase = new RegionDatabase(getDataFolder());
+        try {
+            regionDatabase.connect();
+        } catch (SQLException | ClassNotFoundException e) {
+            getLogger().severe("Failed to initialize SQLite database: " + e.getMessage());
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         registerListeners();
         registerCommandExecutors();
         registerTabCompleter();
@@ -54,6 +65,9 @@ public final class SurvivalRegionClaimPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         // Plugin shutdown logic
+        if (regionDatabase != null) {
+            regionDatabase.close();
+        }
         getLogger().info("Disable");
     }
 
@@ -96,5 +110,9 @@ public final class SurvivalRegionClaimPlugin extends JavaPlugin {
 
     public Material getWandType() {
         return wandType;
+    }
+
+    public RegionDatabase getRegionDatabase() {
+        return regionDatabase;
     }
 }
